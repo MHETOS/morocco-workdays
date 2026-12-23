@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>morocco-workdays — demo</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main>
+  <h1>morocco-workdays</h1>
+  <p class="sub">Moroccan public holidays &amp; working-day calculator.
+  No build step, no CDN — open this file in a browser.</p>
+
+  <p class="warn"><strong>Religious holidays:</strong> Eid al-Fitr, Eid al-Adha,
+  1 Muharram and Eid al-Mawlid follow the Hijri calendar. Dates marked
+  <em>estimated</em> shift and are only confirmed officially by the Ministry of
+  Habous and Islamic Affairs after the crescent moon is sighted. Confirm
+  officially before relying on one for a legal deadline.</p>
+
+  <section>
+    <h2>Deadline calculator</h2>
+    <label>Start date <input type="date" id="start"></label>
+    <label>Working days <input type="number" id="days" value="10" min="0" max="3650"></label>
+    <button id="calc-deadline" type="button">Calculate deadline</button>
+    <p id="deadline-out" class="out" aria-live="polite"></p>
+    <ul id="skipped" class="skipped"></ul>
+  </section>
+
+  <section>
+    <h2>Count working days</h2>
+    <label>From <input type="date" id="from"></label>
+    <label>To <input type="date" id="to"></label>
+    <button id="calc-count" type="button">Count</button>
+    <p id="count-out" class="out" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Public holidays</h2>
+    <label>Year
+      <select id="year">
+        <option>2026</option>
+        <option>2027</option>
+        <option>2028</option>
+      </select>
+    </label>
+    <table>
+      <thead><tr><th>Date</th><th>Holiday</th><th lang="ar" dir="rtl">الاسم</th><th>Type</th></tr></thead>
+      <tbody id="holidays"></tbody>
+    </table>
+    <p class="sub">Public-administration calendar: both Eid/Mawlid days included.
+    In the private sector the second religious day may not apply.</p>
+  </section>
+</main>
+<script src="../src/morocco-workdays.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
